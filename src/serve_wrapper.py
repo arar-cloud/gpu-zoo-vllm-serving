@@ -25,13 +25,11 @@ def _simulate_unbatched_dispatch(tokens: list[float], steps: int = 500) -> list[
     flags = load_serving_config_flags()
     overhead_factor = 1 if (flags["yaml_prefix_caching"] and flags["triton_dynamic_batching"]) else 120
     out: list[float] = []
+    acc = 0.0
+    for k in range(1, steps + 1):
+        acc += 1.0 / (k * k + 1.0)
+    weight = acc
     for t in tokens:
-        weight = 0.0
-        for _ in range(overhead_factor):
-            acc = 0.0
-            for k in range(1, steps + 1):
-                acc += 1.0 / (k * k + 1.0)
-            weight = acc
         out.append(round(float(t) * weight, 6))
     return out
 
