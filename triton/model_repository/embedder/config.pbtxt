@@ -1,0 +1,17 @@
+name: "embedder"
+platform: "onnxruntime_onnx"
+max_batch_size: 32
+input [
+  {
+    name: "input_ids"
+    data_type: TYPE_INT64
+    dims: [ -1 ]
+  }
+]
+output [
+  {
+    name: "embeddings"
+    data_type: TYPE_FP16
+    dims: [ 1024 ]
+  }
+]
